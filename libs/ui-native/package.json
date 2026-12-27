@@ -1,0 +1,41 @@
+{
+  "name": "@transfer/ui-native",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts",
+    "./fonts": "./src/fonts.ts"
+  },
+  "dependencies": {
+    "@expo-google-fonts/google-sans": "^0.4.5",
+    "@transfer/tokens": "workspace:*"
+  },
+  "peerDependencies": {
+    "nativewind": "4.2.7",
+    "react": "19.2.3",
+    "react-native": "0.86.3",
+    "react-native-reanimated": "4.5.1",
+    "react-native-safe-area-context": "~5.7.0",
+    "react-native-svg": "15.15.4"
+  },
+  "devDependencies": {
+    "@storybook/react-native-web-vite": "10.4.6",
+    "@types/react": "~19.2.2",
+    "autoprefixer": "^10.5.0",
+    "nativewind": "4.2.7",
+    "postcss": "^8.5.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "react-native": "0.86.3",
+    "react-native-css-interop": "0.2.7",
+    "react-native-reanimated": "4.5.1",
+    "react-native-safe-area-context": "~5.7.0",
+    "react-native-svg": "15.15.4",
+    "react-native-web": "~0.21.0",
+    "react-native-worklets": "0.10.1",
+    "storybook": "10.4.6",
+    "tailwindcss": "3.4.19",
+    "typescript": "~6.0.3",
+    "vite": "^6.4.2"
+  }
+}
