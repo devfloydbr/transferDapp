@@ -7,8 +7,11 @@ O projeto nasceu no hackathon "DeFi para o Brasil", em 2021, e está sendo refei
 ## Estrutura
 
 - `apps/mobile`: aplicativo (Expo, React Native)
-- `apps/wallet`: Transfer Wallet, a carteira (Expo, React Native)
+- `apps/wallet`: carteira e galeria de NFTs, que será unida ao aplicativo (Expo, React Native)
 - `apps/api`: API (NestJS)
+- `libs/tokens`: cores, fontes e logo
+- `libs/ui-native`: componentes do celular, com Storybook
+- `libs/design-system`: componentes da web, com Storybook
 - `libs/wallet`: motor da carteira ([viem](https://github.com/wevm/viem))
 
 A documentação completa está em [docs](docs/README.md).

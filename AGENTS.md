@@ -3,16 +3,31 @@
 App de eventos em que o ingresso é um NFT na carteira do usuário. Nasceu no hackathon "DeFi para o Brasil" (Celo,
 nov/2021) e está sendo modernizado. **Repositório público**: nada de segredo, dado pessoal ou detalhe de infraestrutura.
 
+## A ideia
+
+O ingresso é a porta de entrada: a pessoa vai ao evento, ganha brindes, cria NFTs de fotos, recebe o autógrafo do artista e
+guarda ou vende. Ataca ingresso falso, cambista, taxa alta e revenda insegura. Visão, decisões e propostas em
+`docs/product.md`: **o que está marcado como proposta não é requisito**; confirme com o Floyd e faça a spec antes de codar.
+
+- Preços em reais; moedinha não substitui o real. Dinheiro não compra raridade.
+- Só a chave do artista prova o autógrafo; o desenho salvo não prova nada.
+- Produto e marca são um só: **Transfer** (AD-009 e AD-010). Não crie nome, logo ou paleta para uma parte do app.
+
 ## Mapa
 
 Monorepo pnpm + Nx, recomeçado do zero em 2026-12-27. O app de 2021 está só no histórico do Git (branch `dev`).
 
-- `apps/mobile`: app Expo 57 / React Native, Expo Router (`src/app`), NativeWind. Cores e fontes em `libs/theme`.
-- `apps/wallet`: app **Transfer Wallet** (projeto Nx `wallet-app`), mesma base do mobile. A web é só prévia de tela: a
-  carteira fica em memória.
+- `apps/mobile`: app Expo 57 / React Native, Expo Router (`src/app`), NativeWind.
+- `apps/wallet`: app da carteira (projeto Nx `wallet-app`), que será unido ao `apps/mobile`: o público terá **um app só, o
+  Transfer** (AD-009). A web é só prévia de tela: a carteira fica em memória.
 - `apps/api`: API NestJS 11, com `@synapseagency/shared-kernel` como base de clean architecture.
 - `libs/wallet`: motor da carteira, sem telas, sobre o [viem](https://github.com/wevm/viem): cria/importa, assina, saldos e
   NFTs. O app fornece o armazenamento seguro (`SecretStore`). Só testnets.
+- `libs/contracts`: contratos em Solidity para a Celo, com Hardhat 3: o ingresso (`TransferTicket`), publicado só na rede de testes.
+- `libs/tokens`: marca, cores, fontes, cantos e tempos de animação. Fonte única dos valores visuais.
+- `libs/ui-native`: componentes do celular (React Native + NativeWind), usados pelos dois apps.
+- `libs/design-system`: componentes da web (Chakra UI 3), para o futuro painel de organizador, portaria e bar. Ainda não há
+  app web.
 - `libs/*`: código compartilhado; criar só quando dois projetos precisarem dele.
 - `docs/`: produto, arquitetura, carteira, rede, pagamentos e desenvolvimento. Índice em `docs/README.md`.
 - `.specs/STATE.md`: decisões e próximo passo. Leia antes de propor arquitetura.
@@ -32,15 +47,30 @@ Falta algo no pacote → proponha a mudança nele, não uma cópia aqui.
 ## Comandos
 
 - `pnpm install`; `pnpm api:dev` (porta 3340); `pnpm mobile:dev` (Metro na 8083); `pnpm wallet:dev` (8084).
+- Storybook: `pnpm ds:dev` (web, 6017) e `pnpm ds:native` (celular, 6016). Com os dois abertos, o da web mostra ambos.
+- Contratos: `pnpm contracts:chain` (blockchain local e painel, 5100), `contracts:demo`, `contracts:coverage`, `contracts:gas`.
 - Checagens: `pnpm type-check`, `pnpm test`, `pnpm build`, `pnpm format:check`.
-- Só um projeto: `pnpm nx run <api|mobile|wallet-app|wallet>:<target>`. Bundle Android sem abrir o Metro: `pnpm nx run mobile:export-android`.
+- Só um projeto: `pnpm nx run <projeto>:<target>`; os targets estão no `project.json` de cada um. Bundle
+  Android sem abrir o Metro: `pnpm nx run mobile:export-android`.
+
+## Interface
+
+- Valor visual vem de `@transfer/tokens`; componente, de `@transfer/ui-native` ou `@transfer/design-system`. Antes de criar um,
+  veja se já existe; o que servir a mais de uma tela entra na lib, com story.
+- Celular e web não compartilham componente, só tokens. Mudou um que existe nos dois (`Button`, `Logo`, `Notice`,
+  `TextField`) → confira o outro.
+- Animação: Reanimated no celular, Framer Motion (`motion/react`) na web, com os tempos de `motion` em `@transfer/tokens`.
+  Não adicione outra biblioteca de animação.
+- Animar só com motivo: abrir o app (o canhoto da logo se solta), entrar no evento (o canhoto do ingresso destaca) e colar
+  figurinha. Respeite sempre "reduzir movimento".
 
 ## Regras de trabalho
 
 - PT-BR na conversa, nas specs e na UI; inglês em pastas, arquivos, identificadores, branches e commits.
 - **Specs primeiro** em mudança grande: skill `tlc-spec-driven`. Spec nova só é implementada depois de aprovada.
 - **Git**: skill `gitflow`. Commits assinados por GPG, `git add <caminhos>`, sem push sem ok explícito.
-- Metro, emulador e build nativo só quando o usuário pedir; o notebook tem pouca memória. Gates leves, só do que mudou.
+- Metro, Storybook, blockchain local, emulador e build nativo só quando o usuário pedir; o notebook tem pouca memória. Gates leves, só do que
+  mudou.
 - API de biblioteca de crypto muda rápido: confira a documentação atual antes de codar.
 
 ## Segurança

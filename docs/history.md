@@ -28,5 +28,6 @@ O servidor gerava a chave e o app a guardava sem proteção. Por isso o código 
 
 ## 2026: o recomeço
 
-Em 27/12/2026 o projeto recomeçou do zero, no mesmo repositório: monorepo, sem Celo, com pagamento em stablecoin e a carteira
-como app próprio. Do original ficaram o nome, o roxo, a fonte Poppins e os ícones.
+Em 27/12/2026 o projeto recomeçou do zero, no mesmo repositório: monorepo, com pagamento por Pix e a carteira
+como app próprio. Do original ficou o nome. A carteira voltou para o mesmo
+app, e a marca foi refeita: logo, cores e fonte.
