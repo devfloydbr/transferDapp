@@ -1,0 +1,24 @@
+{
+  "name": "mobile",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/mobile/src",
+  "projectType": "application",
+  "targets": {
+    "start": {
+      "executor": "nx:run-commands",
+      "continuous": true,
+      "options": { "command": "expo start --port 8083", "cwd": "apps/mobile" }
+    },
+    "export-android": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "expo export --platform android --max-workers 1",
+        "cwd": "apps/mobile"
+      }
+    },
+    "type-check": {
+      "executor": "nx:run-commands",
+      "options": { "command": "tsc --noEmit", "cwd": "apps/mobile" }
+    }
+  }
+}
