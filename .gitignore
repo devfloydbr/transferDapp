@@ -1,14 +1,31 @@
 node_modules/
-.expo/
 dist/
-npm-debug.*
-*.jks
+.nx/
+coverage/
+*.tsbuildinfo
+*.log
+.DS_Store
+
+# Env and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
 *.p8
 *.p12
-*.key
+*.jks
+*.keystore
 *.mobileprovision
-*.orig.*
-web-build/
 
-# macOS
-.DS_Store
+# Expo
+.expo/
+expo-env.d.ts
+apps/*/android/
+apps/*/ios/
+
+# Local tooling
+.claude/settings.local.json
+.claude/worktrees/
+graphify-out/
+__pycache__/

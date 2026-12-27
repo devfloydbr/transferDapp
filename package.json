@@ -1,40 +1,35 @@
 {
   "name": "transfer",
-  "version": "1.0.0",
-  "main": "node_modules/expo/AppEntry.js",
-  "scripts": {
-    "start": "expo start",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
-    "web": "expo start --web",
-    "eject": "expo eject"
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@10.30.3",
+  "engines": {
+    "node": ">=24.0.0",
+    "pnpm": ">=10.0.0"
   },
-  "dependencies": {
-    "@expo-google-fonts/poppins": "^0.2.0",
-    "@react-native-async-storage/async-storage": "^1.15.11",
-    "@react-native-masked-view/masked-view": "0.2.5",
-    "@react-navigation/bottom-tabs": "^6.0.9",
-    "@react-navigation/native": "^6.0.6",
-    "@react-navigation/stack": "^6.0.11",
-    "axios": "^0.24.0",
-    "expo": "~43.0.2",
-    "expo-app-loading": "^1.2.1",
-    "expo-status-bar": "~1.1.0",
-    "intl": "^1.2.5",
-    "react": "17.0.1",
-    "react-dom": "17.0.1",
-    "react-native": "0.64.3",
-    "react-native-gesture-handler": "~1.10.2",
-    "react-native-responsive-fontsize": "^0.5.1",
-    "react-native-safe-area-context": "^3.3.2",
-    "styled-components": "^5.3.3"
+  "scripts": {
+    "mobile:dev": "nx run mobile:start",
+    "wallet:dev": "nx run wallet-app:start",
+    "api:dev": "nx run api:serve",
+    "build": "nx run-many -t build",
+    "type-check": "nx run-many -t type-check",
+    "test": "nx run-many -t test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
-    "@babel/core": "^7.12.9",
-    "@types/react": "~17.0.21",
-    "@types/react-native": "~0.64.12",
-    "@types/styled-components-react-native": "^5.1.3",
-    "typescript": "~4.3.5"
+    "nx": "22.7.1",
+    "prettier": "~3.6.2"
   },
-  "private": true
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@nestjs/core",
+      "@swc/core",
+      "nx"
+    ],
+    "overrides": {
+      "react": "19.2.3",
+      "react-dom": "19.2.3"
+    }
+  }
 }

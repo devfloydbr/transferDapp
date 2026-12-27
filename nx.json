@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/nx/schemas/nx-schema.json",
+  "defaultBase": "development",
+  "useDaemonProcess": false,
+  "analytics": false,
+  "parallel": 1,
+  "targetDefaults": {
+    "build": { "cache": true, "dependsOn": ["^build"] },
+    "test": { "cache": true, "dependsOn": ["^build"] },
+    "type-check": { "cache": true, "dependsOn": ["^build"] }
+  }
+}
