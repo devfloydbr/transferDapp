@@ -1,0 +1,50 @@
+{
+  "name": "contracts",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/contracts/contracts",
+  "projectType": "library",
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "outputs": ["{projectRoot}/artifacts"],
+      "options": { "command": "hardhat build", "cwd": "libs/contracts" }
+    },
+    "type-check": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["build"],
+      "options": { "command": "tsc --noEmit", "cwd": "libs/contracts" }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": { "command": "hardhat test", "cwd": "libs/contracts" }
+    },
+    "coverage": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "hardhat test --coverage",
+        "cwd": "libs/contracts"
+      }
+    },
+    "gas": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "hardhat test --gas-stats",
+        "cwd": "libs/contracts"
+      }
+    },
+    "chain": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node scripts/local-chain.ts",
+        "cwd": "libs/contracts"
+      }
+    },
+    "demo": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "hardhat run scripts/demo.ts --network local",
+        "cwd": "libs/contracts"
+      }
+    }
+  }
+}

@@ -24,6 +24,11 @@ expo-env.d.ts
 apps/*/android/
 apps/*/ios/
 
+# Contracts
+libs/contracts/artifacts/
+libs/contracts/cache/
+libs/contracts/types/
+
 # Local tooling
 .claude/settings.local.json
 .claude/worktrees/
