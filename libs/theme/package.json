@@ -1,0 +1,9 @@
+{
+  "name": "@transfer/theme",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    "./colors": "./colors.js",
+    "./tailwind-preset": "./tailwind-preset.js"
+  }
+}
