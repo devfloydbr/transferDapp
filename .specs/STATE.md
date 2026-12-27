@@ -104,7 +104,7 @@
 
 ## Handoff
 
-- **Branch:** `docs/product-vision`, com commits locais; falta merge em `development`.
+- **Branch:** `development`, com a visão do produto, o design system, o contrato e o ingresso na galeria.
 - **Feito:** monorepo, API com `shared-kernel`, motor da carteira, app da carteira, skills, agents, guias e `docs/`.
 - **Pendente:** tela de envio e teste em aparelho real.
 - **Contrato:** `TransferTicket` testado e publicado na Celo Sepolia, com ingresso visto na carteira (`.specs/features/ticket-contract`). Falta revisão independente.
