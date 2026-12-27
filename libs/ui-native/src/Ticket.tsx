@@ -72,10 +72,10 @@ export function Ticket({
 }
 
 /** Os furos têm a cor de fundo do app: use o ingresso sobre `bg-background`. */
-function Perforation() {
+export function Perforation({ holes = 22 }: { holes?: number }) {
   return (
     <View className="-mt-1 flex-row justify-between overflow-hidden px-1">
-      {Array.from({ length: 22 }, (_, index) => (
+      {Array.from({ length: holes }, (_, index) => (
         <View key={index} className="h-2 w-2 rounded-full bg-background" />
       ))}
     </View>

@@ -11,7 +11,7 @@ aparelho real e criar o álbum (proposta em `docs/product.md`). Este app será u
 - `index.js`: instala `crypto.getRandomValues` **antes** do Expo Router. Não mude a ordem: o Hermes não tem Web Crypto.
 - `src/app/`: `welcome` e `import` (sem carteira); `index` e `backup` (com carteira). `Stack.Protected` decide.
 - `src/wallet/`: `WalletProvider` (única porta para o `WalletVault`), `secret-store`, `config` (rede).
-- `src/ui/`: só o que é da carteira (`NftCard`, `useScreenPrivacy`). O resto vem de `@transfer/ui-native`; o `content` do
+- `src/ui/`: só o que é da carteira (`NftCard`, `TicketNftCard`, `useScreenPrivacy`). O resto vem de `@transfer/ui-native`; o `content` do
   `tailwind.config.js` precisa incluir o `src` dela, senão as classes somem sem erro.
 - `*.web.ts`: a web é só prévia de tela. A carteira fica em memória e some ao recarregar.
 

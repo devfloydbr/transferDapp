@@ -10,6 +10,7 @@ Motor da carteira, sem telas e sem React, sobre o [viem](https://github.com/wevm
 - `networks.ts`: redes. **Só testnets**; mainnet é decisão do Floyd, não ajuste de configuração.
 - `client.ts`: saldos e envios (moeda, ERC-20, ERC-721, ERC-1155).
 - `nfts.ts`: lista pelo Blockscout; nome e imagem pelo contrato.
+- `tickets.ts`: ingresso do Transfer. Só vale o contrato em `networks.ts`; o estado vem de `statusOf`, nunca do metadado.
 
 ## Comandos
 
