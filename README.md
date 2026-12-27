@@ -1,85 +1,33 @@
-<p align="center">
-  <h1 align="center" style="color:#8257E5">transfer</h1>
-  <p align="center">DeFi para todos</<p>
-</p>
+# Transfer
 
-<p align="center">Um aplicativo que vai elevar a experiência a experiência de pessoas em eventos de entretenimento.</p>
+App de eventos em que o ingresso é um NFT na carteira de quem comprou.
 
-<div align="center">
+O projeto nasceu no hackathon "DeFi para o Brasil", em 2021, e está sendo refeito do zero.
 
-### 🎲 Rodando a API
+## Estrutura
 
-### Pré-requisitos
+- `apps/mobile`: aplicativo (Expo, React Native)
+- `apps/wallet`: Transfer Wallet, a carteira (Expo, React Native)
+- `apps/api`: API (NestJS)
+- `libs/wallet`: motor da carteira ([viem](https://github.com/wevm/viem))
 
-Antes de começar, você vai precisar ter instalado em sua máquina as seguintes ferramentas:
-[Git](https://git-scm.com), [Node.js 14.17.0](https://nodejs.org/download/release/v14.17.0/). 
+A documentação completa está em [docs](docs/README.md).
 
-Além disto é necessário ter a API_KEY do blockforce, que pode ser adquirida nesse link [Blockforce - Cryptum](https://docs.cryptum.io/#section/API-keys)
+## Como rodar
 
-```bash
-# Clone este repositório
-$ git clone <https://github.com/devfloydbr/hackatonDeFi>
-
-# Acesse a pasta do projeto no terminal/cmd
-$ cd hackatonDeFi
-
-# Vá para a pasta server
-$ cd api
-
-# Instale as dependências
-$ yarn
-
-# Adicione a API KEY adquirida anteriormente no arquivo .env
-
-CRYPTUM_API_KEY=[SUA_API_KEY]
-
-# Execute a aplicação em modo de desenvolvimento
-$ yarn dev
-
-# O servidor inciará na porta:3333
-```
-
-### Configurando API Debugger
-
-<p>Note que dentro do diretório /api contém um arquivo apitransfer.json
-<br />
-Basta importar o arquivo no seu programa favorito ( como Postman ou Insomnia ) e você terá a configuração dos endpoints para utilização da API. 
-</P>
-</div>
-
-<div align="center">
-
-### 🎲 Rodando o client
-
-### Pré-requisitos
-
-Além das dos requisitos necessários na etapa de execução da API, você vai precisar também do [Expo-CLI](https://docs.expo.dev/workflow/expo-cli/) instalado globalmente na máquina, para isso:
+Você precisa do Node 24 e do pnpm 10.
 
 ```bash
-
-$ npm install -g expo-cli
-
+pnpm install
+pnpm api:dev      # http://localhost:3340/health
+pnpm mobile:dev   # Metro na porta 8083
+pnpm wallet:dev   # Metro na porta 8084
 ```
 
-Depois disso, na raiz do repositório, execute os comandos:
+## Checagens
 
 ```bash
-
-# Vá para a pasta client
-
-$ cd client
-
-# Instale as dependências
-
-$ yarn
-
-# Execute a aplicação
-
-$ yarn start
-
+pnpm type-check
+pnpm test
+pnpm build
 ```
-Depois disso, o Expo será executado e você poderá rodar a aplicação tanto no seu aparelho celular ou emulador.
-
-
-</div>
-

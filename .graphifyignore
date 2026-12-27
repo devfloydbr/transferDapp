@@ -1,0 +1,11 @@
+/*
+!/apps/
+!/libs/
+!/.specs/
+!/docs/
+**/node_modules/
+**/dist/
+**/.expo/
+**/android/
+**/ios/
+**/assets/
