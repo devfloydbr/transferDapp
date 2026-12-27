@@ -1,0 +1,19 @@
+{
+  "name": "wallet",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/wallet/src",
+  "projectType": "library",
+  "targets": {
+    "type-check": {
+      "executor": "nx:run-commands",
+      "options": { "command": "tsc --noEmit", "cwd": "libs/wallet" }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node --import tsx --test \"src/**/*.test.ts\"",
+        "cwd": "libs/wallet"
+      }
+    }
+  }
+}
