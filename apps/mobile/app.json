@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "Transfer",
+    "slug": "transfer",
+    "scheme": "transfer",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "br.dev.floyd.transfer",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "br.dev.floyd.transfer",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#FFFFFF"
+      }
+    },
+    "web": { "favicon": "./assets/favicon.png" },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-secure-store",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/icon.png",
+          "imageWidth": 200,
+          "backgroundColor": "#EBE6FF"
+        }
+      ]
+    ]
+  }
+}

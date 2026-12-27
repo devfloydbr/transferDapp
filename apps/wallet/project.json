@@ -1,0 +1,24 @@
+{
+  "name": "wallet-app",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/wallet/src",
+  "projectType": "application",
+  "targets": {
+    "start": {
+      "executor": "nx:run-commands",
+      "continuous": true,
+      "options": { "command": "expo start --port 8084", "cwd": "apps/wallet" }
+    },
+    "export-android": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "expo export --platform android --max-workers 1",
+        "cwd": "apps/wallet"
+      }
+    },
+    "type-check": {
+      "executor": "nx:run-commands",
+      "options": { "command": "tsc --noEmit", "cwd": "apps/wallet" }
+    }
+  }
+}

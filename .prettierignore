@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.nx/
+.expo/
+pnpm-lock.yaml
+.agents/
+.claude/
+.specs/
+skills-lock.json
+*.md
