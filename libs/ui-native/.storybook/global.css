@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'GoogleSans_400Regular';
+  src: url('@expo-google-fonts/google-sans/400Regular/GoogleSans_400Regular.ttf');
+}
+
+@font-face {
+  font-family: 'GoogleSans_600SemiBold';
+  src: url('@expo-google-fonts/google-sans/600SemiBold/GoogleSans_600SemiBold.ttf');
+}
+
+@font-face {
+  font-family: 'GoogleSans_700Bold';
+  src: url('@expo-google-fonts/google-sans/700Bold/GoogleSans_700Bold.ttf');
+}

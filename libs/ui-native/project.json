@@ -1,0 +1,27 @@
+{
+  "name": "ui-native",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/ui-native/src",
+  "projectType": "library",
+  "targets": {
+    "storybook": {
+      "executor": "nx:run-commands",
+      "continuous": true,
+      "options": {
+        "command": "storybook dev --port 6016 --no-open",
+        "cwd": "libs/ui-native"
+      }
+    },
+    "build-storybook": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "storybook build --output-dir dist/storybook",
+        "cwd": "libs/ui-native"
+      }
+    },
+    "type-check": {
+      "executor": "nx:run-commands",
+      "options": { "command": "tsc --noEmit", "cwd": "libs/ui-native" }
+    }
+  }
+}

@@ -2,20 +2,33 @@
 
 Levantamento de 27/12/2026, em grande parte com páginas dos próprios fornecedores. Confirme com cada um antes de decidir.
 
-## Fluxo pretendido
+## Primeira versão: Pix nas duas pontas
 
-1. A pessoa escolhe quanto adicionar e paga um Pix.
-2. O parceiro recebe o Pix e envia a stablecoin para a carteira dela.
-3. Ela compra o ingresso e recebe o NFT.
-4. Para sacar, o parceiro recebe a stablecoin e devolve um Pix.
+**Venda**
 
-## Parceiros
+1. A pessoa vê o preço em reais e paga um Pix.
+2. Com o pagamento confirmado, o Transfer emite o NFT na carteira dela.
+3. O organizador ou o artista recebe em reais, já sem a taxa do Transfer.
+
+**Revenda**
+
+1. O vendedor anuncia, e o NFT fica reservado no contrato.
+2. O comprador paga um Pix.
+3. Com o pagamento confirmado, o contrato entrega o NFT ao comprador.
+4. O vendedor recebe um Pix, já sem as taxas.
+
+Antes de usar dinheiro real, confirme com advogado o repasse entre pessoas e, com o provedor do Pix, se ele o permite.
+
+## Depois: BRLA como opção
+
+Para quem quiser guardar saldo na carteira ou trocar dinheiro e NFT na mesma operação do contrato. Um parceiro autorizado
+converte Pix em BRLA e de volta, com verificação de identidade.
 
 | Parceiro | O que encontramos |
 |---|---|
-| [Pods](https://docs.pods.finance/guides/ramp/quotes) | Pix ↔ BRLA na Polygon, Pix ↔ USDC na Base; diz não somar margem nas rotas da Avenia |
-| Avenia | Empresa do BRLA; tarifa por contrato |
-| [Lumx](https://lumx.io/blog-posts/how-to-fund-a-stablecoin-on-ramp) | Pix → USDC na Polygon ou na Base |
+| [Avenia](https://integration-guide.avenia.io/docs/Operations/combinations/) | Emissora do BRLA; documenta Pix ↔ BRLA na Celo. Primeira opção, a confirmar com ela |
+| [Ripio](https://press.opera.com/2026/12/17/minipay-ripio/) | Faz Pix → USDT na Celo para a carteira MiniPay; falta confirmar moeda de real |
+| [Pods](https://docs.pods.finance/guides/ramp/supported-routes) | Na Celo, só USDC; o BRLA dela não inclui essa rede |
 
 Falta saber preço, volume mínimo, exigência de CNPJ e se atendem um projeto neste estágio.
 

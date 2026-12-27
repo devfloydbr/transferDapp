@@ -1,20 +1,25 @@
 # Rede e moeda
 
-**Decidido:** não usar Celo; precisar de stablecoin com entrada e saída por Pix.
-**Em aberto:** a rede. O app da carteira está na Base Sepolia de forma provisória.
+**Decidido em 27/12/2026:** os NFTs ficam na **Celo** (AD-011). A compra e a venda são em reais, por Pix; a stablecoin de real
+**BRLA** entra depois, como opção (AD-012).
 
-## Base ou Polygon
+A carteira usa a **Celo Sepolia**, a rede de testes. O [Blockscout](https://celo-sepolia.blockscout.com) dela responde à consulta
+de NFTs e já listou um ingresso nosso.
 
-| | Base | Polygon |
-|---|---|---|
-| Stablecoin de real | BRZ | BRLA, BRZ, BRL1; mais histórico |
-| Pix com parceiro | Pix ↔ USDC | Pix ↔ BRLA e Pix → USDC |
-| Moeda das taxas | ETH | POL |
-| Rede de testes | Base Sepolia | Amoy |
-| Lista de NFTs na rede de testes | Blockscout funciona | Blockscout não tem; precisa de outro serviço |
+A pessoa nunca paga em CELO ou ETH: o Transfer envia as transações e paga a taxa da rede (AD-013).
 
-A proposta é **Polygon + BRLA**, pelo Pix e pelo real. O custo é achar outra fonte para listar NFTs na Amoy. O motor aceita
-qualquer rede compatível com Ethereum: trocar é mudar `networks.ts` e `apps/wallet/src/wallet/config.ts`.
+## Por que Celo e BRLA
+
+Quantidade de BRLA emitida, lida nos contratos em 27/12/2026:
+
+| Rede | BRLA |
+|---|---|
+| Celo | ~483 milhões |
+| Polygon | ~18 milhões |
+| Gnosis | ~3 milhões |
+
+Isso mostra onde a moeda está, não quanto é usada. A moeda de real da própria Celo (BRLm) foi descartada: tem
+[pouca circulação](https://defillama.com/token/BRLM) e não achamos entrada por Pix.
 
 ## Taxas
 
@@ -27,7 +32,7 @@ e na Base há um pequeno custo extra não incluído.
 | Polygon | ~R$ 0,01 | ~R$ 0,22 |
 | Ethereum | ~R$ 0,06 | ~R$ 0,95 |
 
-As redes de teste são gratuitas. O protótipo não exige investimento.
+As taxas da Celo ainda não foram medidas. As redes de teste são gratuitas. O protótipo não exige investimento.
 
 O app pode pagar a taxa pelo usuário (paymaster), o que exige conta inteligente. A Coinbase anuncia créditos para isso na
 Base, mediante candidatura: [Base Gasless Campaign](https://docs.base.org/base-account/more/base-gasless-campaign).
@@ -39,5 +44,18 @@ provedor com chave, chamado pela API para a chave não ir no app.
 
 ## Contrato do ingresso
 
-Ainda não existe. Pontos para a spec: ERC-721 ou ERC-1155, quem pode emitir, revenda e taxa do organizador, cancelamento,
-marcação de uso na portaria e auditoria antes de guardar dinheiro.
+`TransferTicket`, em `libs/contracts`, está testado e publicado na Celo Sepolia, em
+[`0x23ae…5fdc`](https://celo-sepolia.blockscout.com/address/0x23ae3e6d24f2a3c02e5436f23328e0c05b2c5fdc). Regras na
+[spec](../.specs/features/ticket-contract/spec.md) e funcionamento no [design](../.specs/features/ticket-contract/design.md).
+
+| Operação | Gas |
+|---|---|
+| Publicar o contrato | ~3,3 milhões |
+| Emitir um ingresso | ~141 mil |
+| Presentear | ~109 mil |
+| Anunciar | ~96 mil |
+| Confirmar a venda | ~84 mil |
+| Marcar a entrada | ~44 mil |
+
+Falta medir o preço em reais na Celo. Antes da rede principal: auditoria, revisão independente e administração por carteira com
+várias assinaturas.

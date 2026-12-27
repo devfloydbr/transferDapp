@@ -1,11 +1,8 @@
 import '../global.css'
 
-import {
-  Poppins_400Regular,
-  Poppins_500Medium,
-  Poppins_600SemiBold,
-  useFonts
-} from '@expo-google-fonts/poppins'
+import { colors, fonts } from '@transfer/tokens'
+import { transferFonts } from '@transfer/ui-native/fonts'
+import { useFonts } from 'expo-font'
 import { Tabs } from 'expo-router'
 import * as SplashScreen from 'expo-splash-screen'
 import { StatusBar } from 'expo-status-bar'
@@ -15,11 +12,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context'
 void SplashScreen.preventAutoHideAsync()
 
 export default function RootLayout() {
-  const [fontsLoaded, fontError] = useFonts({
-    Poppins_400Regular,
-    Poppins_500Medium,
-    Poppins_600SemiBold
-  })
+  const [fontsLoaded, fontError] = useFonts(transferFonts)
   const ready = fontsLoaded || fontError !== null
 
   useEffect(() => {
@@ -32,7 +25,13 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <StatusBar style="dark" />
       <Tabs
-        screenOptions={{ headerShown: false, tabBarActiveTintColor: '#5A32FF' }}
+        screenOptions={{
+          headerShown: false,
+          sceneStyle: { backgroundColor: colors.background },
+          tabBarActiveTintColor: colors.primary,
+          tabBarInactiveTintColor: colors.body,
+          tabBarLabelStyle: { fontFamily: fonts.medium }
+        }}
       >
         <Tabs.Screen name="index" options={{ title: 'Eventos' }} />
         <Tabs.Screen name="wallet" options={{ title: 'Carteira' }} />

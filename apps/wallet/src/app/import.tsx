@@ -1,10 +1,9 @@
 import { InvalidMnemonicError } from '@transfer/wallet'
+import { Button, Screen, TextField } from '@transfer/ui-native'
 import { router } from 'expo-router'
 import { useState } from 'react'
-import { Text, TextInput, View } from 'react-native'
+import { Text, View } from 'react-native'
 
-import { Button } from '../ui/Button'
-import { Screen } from '../ui/Screen'
 import { useScreenPrivacy } from '../ui/useScreenPrivacy'
 import { useWallet } from '../wallet/WalletProvider'
 
@@ -41,24 +40,18 @@ export default function ImportScreen() {
           por espaço.
         </Text>
       </View>
-      <TextInput
-        accessibilityLabel="Frase de recuperação"
+      <TextField
+        label="Frase de recuperação"
         autoCapitalize="none"
         autoComplete="off"
         autoCorrect={false}
-        className="min-h-36 rounded-2xl bg-surface p-4 font-sans text-base text-body"
+        error={error}
         importantForAutofill="no"
         multiline
         onChangeText={setPhrase}
         spellCheck={false}
-        textAlignVertical="top"
         value={phrase}
       />
-      {error && (
-        <Text accessibilityRole="alert" className="font-sans text-danger">
-          {error}
-        </Text>
-      )}
       <View className="gap-3">
         <Button
           title="Importar"

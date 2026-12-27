@@ -13,10 +13,26 @@ pnpm install
 ```bash
 pnpm api:dev      # http://localhost:3340/health
 pnpm mobile:dev   # Transfer, Metro na 8083
-pnpm wallet:dev   # Transfer Wallet, Metro na 8084
+pnpm wallet:dev   # Carteira, Metro na 8084
+pnpm ds:dev       # Storybook dos componentes da web, na 6017
+pnpm ds:native    # Storybook dos componentes do celular, na 6016
 ```
 
 Copie `apps/api/.env.example` só se precisar mudar algo. A API ainda não lê arquivo `.env`: passe `PORT` no comando.
+
+## Contratos
+
+Precisa de Docker para o painel. Na primeira vez, a imagem (90 MB) demora alguns minutos.
+
+```bash
+pnpm contracts:chain      # blockchain local, em modo Celo, e painel em http://127.0.0.1:5100
+pnpm contracts:demo       # em outro terminal: roda o ciclo do ingresso e mostra os links
+pnpm contracts:coverage   # cobertura, em libs/contracts/coverage/html/index.html
+pnpm contracts:gas        # custo de cada função
+```
+
+O painel mostra blocos, transações, contratos e mudanças de estado. Ctrl+C no primeiro terminal encerra tudo e apaga os dados.
+Na rede de testes, o painel é o [Blockscout da Celo Sepolia](https://celo-sepolia.blockscout.com).
 
 ## Abrir no celular Android
 

@@ -3,14 +3,16 @@
 Monorepo pnpm + Nx.
 
 ```
-apps/mobile ──► libs/theme
-apps/wallet ──► libs/theme
+apps/mobile ──► libs/ui-native ──► libs/tokens
+apps/wallet ──► libs/ui-native ──► libs/tokens
             └─► libs/wallet ──► viem ──► RPC da rede
                             └─► Blockscout (lista de NFTs)
+libs/design-system (web, ainda sem app) ──► libs/tokens
 apps/api ─────► @synapseagency/shared-kernel
 ```
 
-Hoje os apps não falam com a API. O `apps/mobile` ainda não usa o motor da carteira.
+Hoje os apps não falam com a API. O `apps/mobile` ainda não usa o motor da carteira. Os dois apps serão unidos em um
+só, o Transfer (AD-009 em [`STATE.md`](../.specs/STATE.md)).
 
 ## Projetos
 
@@ -20,7 +22,17 @@ Hoje os apps não falam com a API. O `apps/mobile` ainda não usa o motor da car
 | `apps/wallet` | `wallet-app` | `@transfer/wallet-app` |
 | `apps/api` | `api` | `@transfer/api` |
 | `libs/wallet` | `wallet` | `@transfer/wallet` |
-| `libs/theme` | sem targets | `@transfer/theme` |
+| `libs/tokens` | `tokens` | `@transfer/tokens` |
+| `libs/ui-native` | `ui-native` | `@transfer/ui-native` |
+| `libs/design-system` | `design-system` | `@transfer/design-system` |
+
+## Design system
+
+- **`tokens`**: cores, fontes, cantos, tempos de animação e os contornos da logo. Não conhece tela.
+- **`ui-native`**: componentes do celular, em NativeWind e Reanimated.
+- **`design-system`**: componentes da web, em Chakra UI e Framer Motion, para os futuros painéis de organizador, portaria e bar.
+
+A logo é um desenho próprio em `libs/tokens/brand.js`; os SVGs prontos ficam em `libs/tokens/assets`.
 
 ## API: clean architecture
 

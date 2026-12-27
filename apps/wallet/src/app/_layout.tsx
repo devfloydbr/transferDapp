@@ -1,12 +1,9 @@
 import '../global.css'
 
-import {
-  Poppins_400Regular,
-  Poppins_500Medium,
-  Poppins_600SemiBold,
-  useFonts
-} from '@expo-google-fonts/poppins'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { Screen } from '@transfer/ui-native'
+import { transferFonts } from '@transfer/ui-native/fonts'
+import { useFonts } from 'expo-font'
 import { Stack } from 'expo-router'
 import * as SplashScreen from 'expo-splash-screen'
 import { StatusBar } from 'expo-status-bar'
@@ -14,7 +11,6 @@ import { useEffect } from 'react'
 import { Text } from 'react-native'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
 
-import { Screen } from '../ui/Screen'
 import { WalletProvider, useWallet } from '../wallet/WalletProvider'
 
 void SplashScreen.preventAutoHideAsync()
@@ -38,11 +34,7 @@ export default function RootLayout() {
 
 function Navigator() {
   const { status, address } = useWallet()
-  const [fontsLoaded, fontError] = useFonts({
-    Poppins_400Regular,
-    Poppins_500Medium,
-    Poppins_600SemiBold
-  })
+  const [fontsLoaded, fontError] = useFonts(transferFonts)
   const ready = status !== 'loading' && (fontsLoaded || fontError !== null)
 
   useEffect(() => {

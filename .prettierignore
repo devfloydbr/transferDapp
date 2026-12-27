@@ -2,6 +2,9 @@ node_modules/
 dist/
 .nx/
 .expo/
+coverage/
+libs/contracts/artifacts/
+libs/contracts/cache/
 pnpm-lock.yaml
 .agents/
 .claude/
