@@ -1,12 +1,21 @@
-import { type Nft, loadNftMetadata } from '@transfer/wallet'
+import { type Nft, isTicket, loadNftMetadata } from '@transfer/wallet'
 import { useQuery } from '@tanstack/react-query'
 import { Image } from 'expo-image'
 import { useState } from 'react'
 import { Text, View } from 'react-native'
 
 import { client, network } from '../wallet/config'
+import { TicketNftCard } from './TicketNftCard'
 
 export function NftCard({ nft }: { nft: Nft }) {
+  return isTicket(network, nft.contract) ? (
+    <TicketNftCard nft={nft} />
+  ) : (
+    <CollectibleCard nft={nft} />
+  )
+}
+
+function CollectibleCard({ nft }: { nft: Nft }) {
   const [imageFailed, setImageFailed] = useState(false)
   const { data, isPending } = useQuery({
     queryKey: [
