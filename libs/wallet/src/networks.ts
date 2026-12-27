@@ -1,5 +1,5 @@
 import type { Chain } from 'viem'
-import { baseSepolia, polygonAmoy } from 'viem/chains'
+import { baseSepolia, celoSepolia, polygonAmoy } from 'viem/chains'
 
 export interface WalletNetwork {
   chain: Chain
@@ -10,6 +10,11 @@ export interface WalletNetwork {
 
 // Testnets only: adding a mainnet is a product decision, not a config tweak.
 export const networks = {
+  celoSepolia: {
+    chain: celoSepolia,
+    rpcUrl: 'https://forno.celo-sepolia.celo-testnet.org',
+    nftIndexUrl: 'https://celo-sepolia.blockscout.com/api/v2'
+  },
   baseSepolia: {
     chain: baseSepolia,
     rpcUrl: 'https://sepolia.base.org',
