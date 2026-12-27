@@ -1,9 +1,8 @@
+import { Button, Screen } from '@transfer/ui-native'
 import { router } from 'expo-router'
 import { useState } from 'react'
 import { Text, View } from 'react-native'
 
-import { Button } from '../ui/Button'
-import { Screen } from '../ui/Screen'
 import { useScreenPrivacy } from '../ui/useScreenPrivacy'
 import { useWallet } from '../wallet/WalletProvider'
 
@@ -37,7 +36,7 @@ export default function BackupScreen() {
         </Text>
       </View>
       {words && (
-        <View className="flex-row flex-wrap justify-between gap-y-2 rounded-2xl bg-surface p-4">
+        <View className="flex-row flex-wrap justify-between gap-y-2 rounded-md bg-surface p-4">
           {words.map((word, index) => (
             <Text
               key={index}

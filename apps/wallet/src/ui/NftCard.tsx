@@ -23,8 +23,8 @@ export function NftCard({ nft }: { nft: Nft }) {
   const showImage = data?.imageUrl && !imageFailed
 
   return (
-    <View className="w-[48%] overflow-hidden rounded-2xl bg-surface">
-      <View className="aspect-square items-center justify-center bg-primary/10">
+    <View className="w-[48%] overflow-hidden rounded-md bg-surface">
+      <View className="aspect-square items-center justify-center bg-sage">
         {showImage ? (
           <Image
             accessibilityLabel={name}

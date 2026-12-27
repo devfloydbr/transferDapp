@@ -1,5 +1,6 @@
 import { listNfts } from '@transfer/wallet'
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
+import { Button } from '@transfer/ui-native'
 import * as Clipboard from 'expo-clipboard'
 import { router } from 'expo-router'
 import { useState } from 'react'
@@ -7,7 +8,6 @@ import { ActivityIndicator, FlatList, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { type Address, formatUnits } from 'viem'
 
-import { Button } from '../ui/Button'
 import { NftCard } from '../ui/NftCard'
 import { useWallet } from '../wallet/WalletProvider'
 import { client, network } from '../wallet/config'
@@ -58,7 +58,7 @@ function Home({ address }: { address: Address }) {
       }
       ListHeaderComponent={
         <View className="gap-6 pb-2">
-          <View className="gap-5 rounded-3xl bg-primary-dark p-6">
+          <View className="gap-5 rounded-md bg-forest p-6">
             <View className="gap-1">
               <Text className="font-sans text-sm text-background">
                 Saldo em {network.chain.name}

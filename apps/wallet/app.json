@@ -15,7 +15,8 @@
       "package": "br.dev.floyd.transfer.wallet",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#FFFFFF"
+        "backgroundColor": "#B9C6AE",
+        "monochromeImage": "./assets/monochrome-icon.png"
       }
     },
     "web": {
@@ -30,9 +31,9 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/icon.png",
+          "image": "./assets/splash.png",
           "imageWidth": 200,
-          "backgroundColor": "#EBE6FF"
+          "backgroundColor": "#B9C6AE"
         }
       ],
       "expo-image"

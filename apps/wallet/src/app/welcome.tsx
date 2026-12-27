@@ -1,9 +1,8 @@
+import { Button, Logo, Screen } from '@transfer/ui-native'
 import { router } from 'expo-router'
 import { useState } from 'react'
 import { Text, View } from 'react-native'
 
-import { Button } from '../ui/Button'
-import { Screen } from '../ui/Screen'
 import { useWallet } from '../wallet/WalletProvider'
 
 export default function WelcomeScreen() {
@@ -24,10 +23,8 @@ export default function WelcomeScreen() {
 
   return (
     <Screen>
-      <View className="flex-1 justify-center gap-3">
-        <Text className="font-display text-4xl text-primary">
-          Transfer Wallet
-        </Text>
+      <View className="flex-1 justify-center gap-5">
+        <Logo height={52} animated />
         <Text className="font-sans text-lg text-title">
           Seus ingressos e colecionáveis, guardados com você.
         </Text>
