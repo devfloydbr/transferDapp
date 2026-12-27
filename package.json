@@ -11,6 +11,8 @@
     "mobile:dev": "nx run mobile:start",
     "wallet:dev": "nx run wallet-app:start",
     "api:dev": "nx run api:serve",
+    "ds:dev": "nx run design-system:storybook",
+    "ds:native": "nx run ui-native:storybook",
     "build": "nx run-many -t build",
     "type-check": "nx run-many -t type-check",
     "test": "nx run-many -t test",
